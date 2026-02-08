@@ -1,0 +1,13 @@
+# Development dependencies for the todo backend
+
+pytest==7.4.3
+pytest-cov==4.1.0
+black==23.10.1
+flake8==6.1.0
+mypy==1.7.1
+isort==5.12.0
+pre-commit==3.5.0
+fastapi-cli==0.0.2
+httpx==0.25.2
+factory-boy==3.3.0
+Faker==22.0.0

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install \"sqlmodel==0.0.8\")",
+      "Bash(pip install \"sqlmodel==0.0.16\" \"pydantic>=1.10.13,<2.0.0\" --force-reinstall)",
+      "Bash(set PYTHONPATH=%cd%)",
+      "Bash(python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000)"
+    ]
+  }
+}

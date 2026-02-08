@@ -1,0 +1,14 @@
+# Python dependencies for the todo backend (Windows-compatible)
+
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+sqlmodel==0.0.16
+asyncpg==0.29.0  # Alternative PostgreSQL adapter that works better on Windows
+databases[postgresql]==0.7.0
+python-jose[cryptography]==3.3.0
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+python-multipart==0.0.6
+passlib[bcrypt]==1.7.4
+cryptography>=41.0.0

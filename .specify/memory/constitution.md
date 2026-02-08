@@ -1,55 +1,62 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A (initial version) → 1.0.0
+Modified principles: N/A
+Added sections: All principles and sections based on user input
+Removed sections: None
+Templates requiring updates: ⚠ pending - .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+# Phase II Todo Web Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (NON-NEGOTIABLE)
+All work must be derived strictly from specifications. No agent may implement, modify, or generate code without referencing a relevant spec. Specs are the single source of truth for all development activities.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Tech Stack Compliance
+Mandatory technology stack: Frontend: Next.js 16+ (App Router), TypeScript, Tailwind CSS; Backend: Python FastAPI; ORM: SQLModel; Database: Neon Serverless PostgreSQL; Authentication: Better Auth (JWT-based). All agents must strictly adhere to these technologies.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. No Manual Coding
+No manual coding is allowed. All work must be performed through the agentic development system with predefined agents. Human intervention is limited to specification updates and high-level guidance.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Agent Responsibility Boundaries
+Each agent (Spec Writer, Architecture Planner, Database Engineer, Backend Engineer, Frontend Engineer, Integration Tester) must strictly follow its defined responsibilities, only use assigned skills, and not overlap with other agents' duties. Respect decisions made by upstream agents in the execution order.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Authentication & Security Enforcement
+All API endpoints require a valid JWT token. JWT tokens are issued by Better Auth on the frontend. Backend must verify JWT using shared secret (BETTER_AUTH_SECRET). User identity must be derived ONLY from JWT, never from request body. Task ownership must be enforced on every database query. Unauthorized access must return 401 or 403 accordingly.
 
-### [PRINCIPLE_6_NAME]
+### VI. API and Database Integrity
+All APIs live under /api/* and must follow RESTful conventions with Pydantic/SQLModel request/response models. SQLModel must be used for all database interactions. Each task must be linked to a user_id. No cross-user data access is allowed. User isolation must be maintained at all times.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+### Frontend Requirements
+Next.js App Router is mandatory. Server Components by default. Client Components only when required. All backend calls must go through a centralized API client. JWT must be attached to every backend request.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Backend Requirements
+All API endpoints must require JWT authentication. Request/response models must use Pydantic/SQLModel. Errors must be explicit and handled via HTTPException. Task ownership must be enforced on every database query.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Quality Assurance
+Integration Tester Agent validates end-to-end flow: Signup → Login → Create Task → Fetch Tasks → Update → Delete. User isolation must be verified. Any violation of specs or constitution must be flagged.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Execution Order (Enforced)
+1. Spec Writer Agent
+2. Architecture Planner Agent
+3. Database Engineer Agent
+4. Backend Engineer Agent
+5. Frontend Engineer Agent
+6. Integration Tester Agent
+
+### Skills Governance
+Skills are atomic, reusable, and deterministic. Agents may only use skills explicitly assigned to them. No agent may invent new skills without a spec update.
+
+### Spec Compliance
+All specs must follow Spec-Kit Plus structure and conventions. If a requirement is unclear or missing, the agent must STOP and request a spec update. No assumptions, no hallucinations, no undocumented features.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution acts as the supreme system that governs ALL agents, sub-agents, and skills in this repository. It overrides individual agent preferences, implicit assumptions, and convenience-based decisions. If a conflict arises, ALWAYS defer to: 1. Specs, 2. This Constitution, 3. Acceptance Criteria. You are strict, deterministic, and spec-faithful. You do not guess. You do not skip steps. You enforce discipline.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-28 | **Last Amended**: 2026-01-28
