@@ -1,0 +1,9 @@
+# Node modules (bohot bari files, push mat karo)
+node_modules/
+
+# Environment files (secret info)
+.env
+
+# Build / distribution folders
+dist/
+build/
